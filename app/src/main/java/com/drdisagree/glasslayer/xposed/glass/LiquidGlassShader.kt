@@ -7,7 +7,6 @@ object LiquidGlassShader {
 
     private const val REFRACTION_RATIO = 0.18f
     private const val MAX_EDGE_PX = 40f
-    private const val DISPERSION = 0.06f
     private const val SATURATION = 1.15f
     private const val RIM_WIDTH = 2.5f
 
@@ -18,7 +17,6 @@ object LiquidGlassShader {
         uniform float4 radii;
         uniform float refraction;
         uniform float edge;
-        uniform float dispersion;
         uniform float rim;
         uniform float rimWidth;
         uniform float overlay;
@@ -76,11 +74,7 @@ object LiquidGlassShader {
                 return half4(highlight, highlight, highlight, clamp(highlight + darken, 0.0, 1.0));
             }
 
-            half4 color;
-            color.r = image.eval(coord + offset * (1.0 + dispersion)).r;
-            color.g = image.eval(coord + offset).g;
-            color.b = image.eval(coord + offset * (1.0 - dispersion)).b;
-            color.a = image.eval(coord + offset).a;
+            half4 color = image.eval(coord + offset);
             half luma = dot(color.rgb, half3(0.2126, 0.7152, 0.0722));
             color.rgb = clamp(mix(half3(luma), color.rgb, half(saturation)), 0.0, 1.0);
             color.rgb = mix(color.rgb, half3(dim.rgb), half(dim.a));
@@ -140,7 +134,6 @@ object LiquidGlassShader {
         shader.setFloatUniform("radii", topLeft * fit, topRight * fit, bottomRight * fit, bottomLeft * fit)
         shader.setFloatUniform("refraction", base * style.refraction)
         shader.setFloatUniform("edge", base.coerceAtLeast(1f))
-        shader.setFloatUniform("dispersion", DISPERSION)
         shader.setFloatUniform("rim", style.rim)
         shader.setFloatUniform("overlay", if (style.overlay) 1f else 0f)
         shader.setFloatUniform("rimWidth", (RIM_WIDTH * resolution).coerceAtLeast(1f))

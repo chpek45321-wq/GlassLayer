@@ -21,7 +21,7 @@ object BackdropCapture {
     private const val MIN_FRAME_INTERVAL_MS = 4L
     private const val CAPTURE_MARGIN = 96
     private const val MIN_SCALE = 0.25f
-    private const val MAX_SCALE = 0.75f
+    private const val MAX_SCALE = 0.5f
     private const val CAPTURE_TIMEOUT_MS = 1000L
 
     private val clients: MutableSet<BackdropClient> = Collections.newSetFromMap(WeakHashMap())
