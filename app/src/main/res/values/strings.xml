@@ -347,4 +347,7 @@
     <string name="developer_url" translatable="false">https://github.com/Mahmud0808</string>
     <string name="source_url" translatable="false">https://github.com/Mahmud0808/GlassLayer</string>
     <string name="support_url" translatable="false">https://buymeacoffee.com/drdisagree</string>
+    <string name="twucle_mods">twucle mods</string>
+    <string name="lite_mode">Lite mode</string>
+    <string name="lite_mode_summary">Weaker blur, no refraction, reflection or shadow, capture up to 30 FPS</string>
 </resources>

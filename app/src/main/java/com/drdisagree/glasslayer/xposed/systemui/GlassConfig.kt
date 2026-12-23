@@ -185,6 +185,8 @@ object GlassConfig {
     var keyboardAccentTint = PrefKeys.DEFAULT_KEYBOARD_ACCENT_TINT / 100f
         private set
 
+    private var lite = false
+
     @Volatile
     private var global = SurfaceStyle(PrefKeys.DEFAULT_BLUR_RADIUS * density(), LiquidGlassStyle())
 
@@ -293,6 +295,7 @@ object GlassConfig {
 
     fun reload() {
         masterEnabled = ModulePrefs.boolean(PrefKeys.ENABLED, PrefKeys.DEFAULT_ENABLED)
+        lite = ModulePrefs.boolean(PrefKeys.LITE_MODE, false)
         val blurDp = ModulePrefs.float(PrefKeys.BLUR_RADIUS, PrefKeys.DEFAULT_BLUR_RADIUS)
         val refraction = ModulePrefs.float(PrefKeys.REFRACTION, PrefKeys.DEFAULT_STYLE)
         val reflection = ModulePrefs.float(PrefKeys.REFLECTION, PrefKeys.DEFAULT_STYLE)
@@ -355,6 +358,10 @@ object GlassConfig {
         switchPress = ModulePrefs.boolean(PrefKeys.SWITCH_PRESS, PrefKeys.DEFAULT_MODULE)
         buttonPress = ModulePrefs.boolean(PrefKeys.BUTTON_PRESS, PrefKeys.DEFAULT_MODULE)
         captureFps = PerformanceMode.entries.getOrNull(ModulePrefs.float(PrefKeys.PERFORMANCE_MODE, 0f).toInt())?.maxFps ?: 0
+        if (lite) {
+            backgroundBlur = minOf(backgroundBlur, LITE_BACKGROUND_BLUR)
+            captureFps = if (captureFps > 0) minOf(captureFps, LITE_FPS) else LITE_FPS
+        }
         batterySaverAction = ModulePrefs.float(PrefKeys.BATTERY_SAVER_ACTION, BatterySaverAction.ULTRA.code.toFloat()).toInt()
             .let { code -> BatterySaverAction.entries.firstOrNull { it.code == code } } ?: BatterySaverAction.ULTRA
         thermalAction = ThermalAction.entries.getOrNull(
@@ -408,12 +415,12 @@ object GlassConfig {
 
     private fun styleOf(blurDp: Float, refraction: Float, reflection: Float, rim: Float, shadow: Float) =
         SurfaceStyle(
-            blurRadiusPx = blurDp * density(),
+            blurRadiusPx = (if (lite) minOf(blurDp, LITE_BLUR_DP) else blurDp) * density(),
             style = LiquidGlassStyle(
-                refraction = refraction / 100f,
-                reflection = reflection / 100f,
+                refraction = if (lite) 0f else refraction / 100f,
+                reflection = if (lite) 0f else reflection / 100f,
                 rim = rim / 100f,
-                shadow = shadow / 100f
+                shadow = if (lite) 0f else shadow / 100f
             )
         )
 
@@ -421,6 +428,10 @@ object GlassConfig {
         val value = ModulePrefs.float(PrefKeys.styleOverride(surface, param), PrefKeys.INHERIT)
         return if (value < 0f) inherited else value
     }
+
+    private const val LITE_BLUR_DP = 4f
+    private const val LITE_BACKGROUND_BLUR = 0.15f
+    private const val LITE_FPS = 30
 
     private fun density(): Float = Resources.getSystem().displayMetrics.density
 

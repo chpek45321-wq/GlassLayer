@@ -19,6 +19,7 @@ import com.drdisagree.glasslayer.ui.onboarding.OnboardingScreen
 import com.drdisagree.glasslayer.ui.onboarding.onboardingViewModelFactory
 import com.drdisagree.glasslayer.ui.settings.GlassPageScreen
 import com.drdisagree.glasslayer.ui.settings.SettingsScreen
+import com.drdisagree.glasslayer.ui.settings.TwucleModsScreen
 import com.drdisagree.glasslayer.ui.settings.settingsViewModelFactory
 import com.drdisagree.glasslayer.ui.status.StatusScreen
 import com.drdisagree.glasslayer.ui.status.statusViewModelFactory
@@ -59,7 +60,8 @@ fun AppNavigation(container: AppContainer) {
                     viewModel = viewModel(factory = settingsViewModelFactory(container)),
                     onOpen = { page -> backStack.add(PageRoute(page)) },
                     onOpenStatus = { backStack.add(StatusRoute) },
-                    onOpenAbout = { backStack.add(AboutRoute) }
+                    onOpenAbout = { backStack.add(AboutRoute) },
+                    onOpenTwucle = { backStack.add(TwucleModsRoute) }
                 )
             }
             entry<PageRoute> { route ->
@@ -68,6 +70,9 @@ fun AppNavigation(container: AppContainer) {
                     viewModel = viewModel(factory = settingsViewModelFactory(container)),
                     onBack = { back() }
                 )
+            }
+            entry<TwucleModsRoute> {
+                TwucleModsScreen(viewModel(factory = settingsViewModelFactory(container)), onBack = { back() })
             }
             entry<StatusRoute> {
                 StatusScreen(viewModel(factory = statusViewModelFactory(container)), onBack = { back() })

@@ -2,7 +2,12 @@ package com.drdisagree.glasslayer.ui.settings
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import com.drdisagree.glasslayer.ui.components.pressable
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,7 +28,8 @@ fun SettingsScreen(
     viewModel: SettingsViewModel,
     onOpen: (GlassPage) -> Unit,
     onOpenStatus: () -> Unit,
-    onOpenAbout: () -> Unit
+    onOpenAbout: () -> Unit,
+    onOpenTwucle: () -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     LifecycleResumeEffect(viewModel) {
@@ -68,6 +74,18 @@ fun SettingsScreen(
                 onOpenPerformance = { onOpen(GlassPage.PERFORMANCE) },
                 modifier = dimmed.animateItem()
             )
+        }
+        item(key = "twucle") {
+            GlassContainer(CardShape, Modifier.animateItem()) {
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .pressable(Role.Button, onOpenTwucle)
+                        .padding(horizontal = 20.dp, vertical = 16.dp)
+                ) {
+                    RowText(stringResource(R.string.twucle_mods), stringResource(R.string.lite_mode), Modifier.fillMaxWidth())
+                }
+            }
         }
         ModGroup.entries.forEach { group ->
             item(key = "label_${group.name}") { SectionLabel(stringResource(group.title), Modifier.animateItem(), group.icon) }
