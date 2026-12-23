@@ -349,5 +349,7 @@
     <string name="support_url" translatable="false">https://buymeacoffee.com/drdisagree</string>
     <string name="twucle_mods">twucle mods</string>
     <string name="lite_mode">Lite mode</string>
-    <string name="lite_mode_summary">Weaker blur, no refraction, reflection or shadow, capture up to 30 FPS</string>
+    <string name="lite_mode_summary">Minimal blur, no glass effects or animations, capture up to 15 FPS</string>
+    <string name="stock_shade">Stock shade</string>
+    <string name="stock_shade_summary">Stock quick settings and notifications, glass stays on small controls</string>
 </resources>

@@ -98,6 +98,7 @@ object PrefKeys {
     const val SETTINGS_ICON_TINT = "settings_icon_tint"
     const val SETTINGS_ACCENT_TINT = "settings_accent_tint"
     const val LITE_MODE = "lite_mode"
+    const val STOCK_SHADE = "stock_shade"
     const val HOOK_REPORT = "hook_report"
 
     val STYLE_SURFACES = listOf(

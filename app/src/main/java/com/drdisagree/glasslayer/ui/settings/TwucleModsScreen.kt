@@ -23,5 +23,14 @@ fun TwucleModsScreen(viewModel: SettingsViewModel, onBack: () -> Unit) {
                 ) { viewModel.onToggle(GlassToggle.LITE_MODE, it) }
             }
         }
+        item(key = "stock_shade") {
+            GlassContainer(CardShape) {
+                ToggleRow(
+                    stringResource(R.string.stock_shade),
+                    stringResource(R.string.stock_shade_summary),
+                    state.settings.isOn(GlassToggle.STOCK_SHADE)
+                ) { viewModel.onToggle(GlassToggle.STOCK_SHADE, it) }
+            }
+        }
     }
 }

@@ -33,5 +33,6 @@ enum class GlassToggle {
     CHARGING_RIPPLE,
     SWITCH_PRESS,
     BUTTON_PRESS,
-    LITE_MODE
+    LITE_MODE,
+    STOCK_SHADE
 }

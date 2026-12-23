@@ -411,6 +411,28 @@ object GlassConfig {
         keyboardTint = percent(PrefKeys.KEYBOARD_TINT, PrefKeys.DEFAULT_KEYBOARD_TINT)
         keyboardKeyTint = percent(PrefKeys.KEYBOARD_KEY_TINT, PrefKeys.DEFAULT_KEYBOARD_KEY_TINT)
         keyboardAccentTint = percent(PrefKeys.KEYBOARD_ACCENT_TINT, PrefKeys.DEFAULT_KEYBOARD_ACCENT_TINT)
+        applyTwucleMods()
+    }
+
+    private fun applyTwucleMods() {
+        if (lite) {
+            qsMotion = false
+            transitions = false
+            unlockRipple = false
+            chargingRipple = false
+            switchPress = false
+            buttonPress = false
+        }
+        if (ModulePrefs.boolean(PrefKeys.STOCK_SHADE, false)) {
+            tiles = false
+            footer = false
+            brightness = false
+            media = false
+            shadeBackground = false
+            notifications = false
+            headsUp = false
+            lockscreenNotifications = false
+        }
     }
 
     private fun styleOf(blurDp: Float, refraction: Float, reflection: Float, rim: Float, shadow: Float) =
@@ -419,7 +441,7 @@ object GlassConfig {
             style = LiquidGlassStyle(
                 refraction = if (lite) 0f else refraction / 100f,
                 reflection = if (lite) 0f else reflection / 100f,
-                rim = rim / 100f,
+                rim = if (lite) 0f else rim / 100f,
                 shadow = if (lite) 0f else shadow / 100f
             )
         )
@@ -429,9 +451,9 @@ object GlassConfig {
         return if (value < 0f) inherited else value
     }
 
-    private const val LITE_BLUR_DP = 4f
-    private const val LITE_BACKGROUND_BLUR = 0.15f
-    private const val LITE_FPS = 30
+    private const val LITE_BLUR_DP = 1f
+    private const val LITE_BACKGROUND_BLUR = 0f
+    private const val LITE_FPS = 15
 
     private fun density(): Float = Resources.getSystem().displayMetrics.density
 
